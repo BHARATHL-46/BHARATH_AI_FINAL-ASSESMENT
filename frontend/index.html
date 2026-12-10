@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172421">
+  <title>Budget Research Desk | 2024-25</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172421;
+      --muted: #64736d;
+      --paper: #f3f6f1;
+      --white: #ffffff;
+      --line: #d7dfd9;
+      --green: #17684f;
+      --green-soft: #dcece3;
+      --coral: #c4503d;
+      --shadow: 0 16px 38px rgba(23, 36, 33, .08);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .masthead {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      color: #f7faf6;
+      background: var(--ink);
+      border-bottom: 3px solid var(--coral);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      color: var(--ink); background: #d8e9df; font: 700 16px Georgia, serif;
+    }
+    .brand-name { font: 19px Georgia, "Times New Roman", serif; letter-spacing: 0; }
+    .edition { color: #bdc9c3; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; }
+    .connection { display: flex; align-items: center; gap: 9px; color: #d5dfd9; font-size: 12px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #e1a34b; }
+    .status-dot.ready { background: #70c69a; }
+
+    .layout { min-height: calc(100vh - 66px); display: grid; grid-template-columns: 276px minmax(0, 1fr); }
+    .rail {
+      padding: 28px 20px 24px 24px;
+      background: #e9efea;
+      border-right: 1px solid var(--line);
+    }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .rail h1 { margin: 10px 0 8px; font: 27px/1.08 Georgia, "Times New Roman", serif; }
+    .rail-intro { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .rail-rule { height: 1px; margin: 25px 0 18px; background: #cbd6cf; }
+    .section-label { margin-bottom: 12px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .source-list { display: grid; gap: 1px; }
+    .source-item { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; padding: 10px 0; border-bottom: 1px solid #d5ded7; }
+    .source-number { color: var(--coral); font: 14px Georgia, serif; }
+    .source-name { overflow-wrap: anywhere; color: #35433e; font-size: 11px; line-height: 1.45; }
+    .rail-foot { margin-top: 23px; padding-left: 11px; border-left: 2px solid var(--green); color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    .workspace { min-width: 0; display: flex; flex-direction: column; }
+    .toolbar {
+      min-height: 64px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 0 34px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.55);
+    }
+    .crumb { color: var(--muted); font-size: 11px; letter-spacing: .3px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .scope { padding: 7px 10px; border: 1px solid #c5d6cb; color: var(--green); background: #eff6f1; font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .new-chat { height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid #b7c7be; border-radius: 3px; color: var(--ink); background: var(--white); font-size: 11px; font-weight: 700; }
+    .new-chat:hover { border-color: var(--green); color: var(--green); }
+    .new-chat-mark { font-size: 17px; font-weight: 400; line-height: 1; }
+    .conversation { width: min(840px, 100%); flex: 1; align-self: center; display: flex; flex-direction: column; padding: 42px 28px 20px; }
+    .welcome { margin: 5vh auto 34px; max-width: 610px; text-align: center; animation: arrive .45s ease-out both; }
+    .welcome-kicker { color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; }
+    .welcome h2 { margin: 12px 0 11px; font: 34px/1.14 Georgia, "Times New Roman", serif; letter-spacing: 0; }
+    .welcome p { margin: 0 auto; max-width: 475px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 25px; text-align: left; }
+    .suggestion {
+      min-height: 58px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 3px;
+      color: #33423c; background: rgba(255,255,255,.72); font-size: 12px; line-height: 1.45; text-align: left;
+      transition: border-color .16s ease, transform .16s ease, background .16s ease;
+    }
+    .suggestion:hover { border-color: #83aa95; background: var(--white); transform: translateY(-2px); }
+    .messages { display: grid; gap: 22px; padding-bottom: 22px; }
+    .message { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; animation: arrive .25s ease-out both; }
+    .message-mark { width: 28px; height: 28px; display: grid; place-items: center; color: var(--green); background: var(--green-soft); font: 700 11px Georgia, serif; }
+    .message.user .message-mark { color: white; background: var(--ink); }
+    .message-label { margin: 1px 0 5px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+    .message-body { white-space: pre-wrap; overflow-wrap: anywhere; color: #26342f; font: 14px/1.7 Georgia, "Times New Roman", serif; }
+    .message.user .message-body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 13px; }
+    .citations { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 12px; margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line); }
+    .citation-heading { flex-basis: 100%; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .citation-link { color: var(--green); font-size: 11px; line-height: 1.5; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .citation-link:hover { color: #104c39; }
+    .message.error .message-mark { color: white; background: var(--coral); }
+    .composer-wrap { position: sticky; bottom: 0; padding: 12px 0 15px; background: linear-gradient(180deg, rgba(243,246,241,0), var(--paper) 18%); }
+    .composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; padding: 8px; border: 1px solid #b9c9bf; border-radius: 4px; background: var(--white); box-shadow: var(--shadow); }
+    .composer:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23,104,79,.1), var(--shadow); }
+    textarea { width: 100%; min-height: 42px; max-height: 150px; resize: none; padding: 11px 10px; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; line-height: 1.5; }
+    textarea::placeholder { color: #84918b; }
+    .send { min-width: 78px; height: 40px; padding: 0 14px; border: 0; border-radius: 3px; color: white; background: var(--green); font-size: 12px; font-weight: 700; transition: background .16s ease; }
+    .send:hover { background: #10513c; }
+    .send:disabled { cursor: wait; opacity: .58; }
+    .footnote { margin: 9px 3px 0; color: #7b8982; font-size: 10px; text-align: center; }
+    .typing { color: var(--muted); font: italic 13px Georgia, serif; }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) {
+      .masthead { height: 58px; padding: 0 16px; }
+      .brand-name { font-size: 16px; }
+      .edition { display: none; }
+      .layout { min-height: calc(100vh - 58px); grid-template-columns: minmax(0, 1fr); }
+      .rail { min-width: 0; padding: 15px 16px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .rail h1 { margin: 6px 0 4px; font-size: 21px; }
+      .rail-intro { font-size: 11px; }
+      .rail-rule, .rail-foot { display: none; }
+      .section-label { margin: 12px 0 6px; }
+      .source-list { min-width: 0; display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; }
+      .source-item { min-width: 150px; grid-template-columns: 17px minmax(0, 1fr); padding: 6px 8px; border: 1px solid #d5ded7; background: rgba(255,255,255,.55); }
+      .source-number { font-size: 12px; }
+      .source-name { font-size: 10px; }
+      .toolbar { min-height: 48px; padding: 0 16px; }
+      .conversation { padding: 28px 16px 14px; }
+      .welcome { margin: 3vh auto 25px; }
+      .welcome h2 { font-size: 28px; }
+      .suggestions { grid-template-columns: 1fr; gap: 7px; margin-top: 18px; }
+      .suggestion { min-height: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">B</div>
+      <div class="brand-name">Budget Research Desk</div>
+      <div class="edition">India / 2024-25</div>
+    </div>
+    <div class="connection" aria-live="polite"><span class="status-dot" id="status-dot"></span><span id="status-label">Checking index</span></div>
+  </header>
+  <div class="layout">
+    <aside class="rail">
+      <div class="eyebrow">Full Budget / 23 July 2024</div>
+      <h1>Union Budget<br>2024-25</h1>
+      <p class="rail-intro">A document-grounded desk for the full Union Budget. Interim Budget material is excluded.</p>
+      <div class="rail-rule"></div>
+      <div class="section-label">Indexed sources</div>
+      <div class="source-list">
+        <div class="source-item"><span class="source-number">01</span><span class="source-name">Budget Speech</span></div>
+        <div class="source-item"><span class="source-number">02</span><span class="source-name">Budget at a Glance</span></div>
+        <div class="source-item"><span class="source-number">03</span><span class="source-name">Key to Budget Documents</span></div>
+        <div class="source-item"><span class="source-number">04</span><span class="source-name">PIB Budget Summary</span></div>
+        <div class="source-item"><span class="source-number">05</span><span class="source-name">PRS Budget Analysis</span></div>
+      </div>
+      <div class="rail-foot">Answers are drawn from retrieved passages and cite the source page.</div>
+    </aside>
+    <main class="workspace">
+      <div class="toolbar">
+        <div class="crumb">Research / Document Q&amp;A</div>
+        <div class="toolbar-actions">
+          <button class="new-chat" id="new-chat" type="button" aria-label="Start a new chat"><span class="new-chat-mark" aria-hidden="true">+</span><span>New chat</span></button>
+          <div class="scope">Source-limited</div>
+        </div>
+      </div>
+      <section class="conversation" aria-label="Budget question and answer">
+        <div class="welcome" id="welcome">
+          <div class="welcome-kicker">Research the published documents</div>
+          <h2>What would you like to know?</h2>
+          <p>Ask about allocations, tax measures, fiscal targets, or proposals in the full 2024-25 Budget.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button">What was the fiscal deficit target for 2024-25?</button>
+            <button class="suggestion" type="button">What was allocated for capital expenditure?</button>
+            <button class="suggestion" type="button">Which employment initiatives were announced?</button>
+            <button class="suggestion" type="button">Summarize the changes to personal income tax.</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <form class="composer" id="chat-form">
+            <textarea id="question" rows="1" maxlength="5000" placeholder="Ask a question about the Budget..." aria-label="Your question"></textarea>
+            <button class="send" id="send" type="submit">Ask</button>
+          </form>
+          <div class="footnote">Responses use only the five listed sources. Verify important figures against the cited page.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const form = document.querySelector("#chat-form");
+    const input = document.querySelector("#question");
+    const sendButton = document.querySelector("#send");
+    const messages = document.querySelector("#messages");
+    const welcome = document.querySelector("#welcome");
+    const statusDot = document.querySelector("#status-dot");
+    const statusLabel = document.querySelector("#status-label");
+    const nameStorageKey = "budget-rag-user-name";
+    const threadStorageKey = "budget-rag-thread-id";
+
+    function getThreadId() {
+      let threadId = null;
+      try { threadId = localStorage.getItem(threadStorageKey); } catch { threadId = null; }
+      if (!threadId) {
+        threadId = globalThis.crypto?.randomUUID?.() || `thread-${Date.now()}`;
+        try { localStorage.setItem(threadStorageKey, threadId); } catch { }
+      }
+      return threadId;
+    }
+
+    function startNewChat() {
+      const newThreadId = globalThis.crypto?.randomUUID?.() || `thread-${Date.now()}`;
+      try { localStorage.setItem(threadStorageKey, newThreadId); } catch { }
+      messages.replaceChildren();
+      welcome.hidden = false;
+      input.value = "";
+      input.style.height = "auto";
+      sendButton.disabled = false;
+      sendButton.textContent = "Ask";
+      input.focus();
+    }
+
+    function getRememberedName() {
+      try {
+        return localStorage.getItem(nameStorageKey);
+      } catch {
+        return null;
+      }
+    }
+
+    function rememberName(name) {
+      try {
+        localStorage.setItem(nameStorageKey, name);
+      } catch {
+        return false;
+      }
+      return true;
+    }
+
+    function handlePersonalMessage(question) {
+      const nameStatement = question.match(/^\s*(?:my name is|i am|i'm|call me)\s+([\p{L}][\p{L}'-]{0,39})\s*[.!?]*\s*$/iu);
+      if (nameStatement) {
+        const name = nameStatement[1];
+        if (rememberName(name)) return `Nice to meet you, ${name}. I'll use your name in future greetings.`;
+        return "I couldn't save your name in this browser session.";
+      }
+
+      if (/^(?:what(?:'s| is) my name|do you remember my name)\??$/i.test(question.trim())) {
+        const name = getRememberedName();
+        return name ? `Your name is ${name}.` : "I don't know your name yet. Tell me 'My name is ...' and I'll remember it in this browser.";
+      }
+      return null;
+    }
+
+    function addMessage(role, text, isError = false, sources = []) {
+      const row = document.createElement("article");
+      row.className = `message ${role}${isError ? " error" : ""}`;
+      const mark = document.createElement("div");
+      mark.className = "message-mark";
+      mark.textContent = role === "user" ? "YOU" : isError ? "!" : "BR";
+      const content = document.createElement("div");
+      const label = document.createElement("div");
+      label.className = "message-label";
+      label.textContent = role === "user" ? "Your question" : isError ? "Connection" : "Budget Research Desk";
+      const body = document.createElement("div");
+      body.className = "message-body";
+      body.textContent = text;
+      content.append(label, body);
+      if (role === "assistant" && !isError && sources.length) {
+        const citations = document.createElement("div");
+        citations.className = "citations";
+        const heading = document.createElement("span");
+        heading.className = "citation-heading";
+        heading.textContent = "Citations supporting this answer";
+        citations.append(heading);
+        sources.forEach(source => {
+          const isCsv = source.id === "CSV1";
+          const link = document.createElement(isCsv ? "span" : "a");
+          link.className = "citation-link";
+          const csvDetail = isCsv
+            ? `, CSV row ${source.row}, columns ${source.column}`
+            : `, p. ${source.page}`;
+          link.textContent = `${source.id} · ${source.file_name}${csvDetail}`;
+          link.setAttribute("aria-label", `${source.id}: ${source.file_name}${csvDetail}`);
+          if (!isCsv) {
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          citations.append(link);
+        });
+        content.append(citations);
+      }
+      row.append(mark, content);
+      messages.append(row);
+      row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return row;
+    }
+
+    async function ask(question) {
+      const cleanQuestion = question.trim();
+      if (!cleanQuestion || sendButton.disabled) return;
+      welcome.hidden = true;
+      addMessage("user", cleanQuestion);
+      input.value = "";
+      input.style.height = "auto";
+      const personalResponse = handlePersonalMessage(cleanQuestion);
+      if (personalResponse) {
+        addMessage("assistant", personalResponse);
+        return;
+      }
+      sendButton.disabled = true;
+      sendButton.textContent = "...";
+      const pending = addMessage("assistant", "Searching the budget documents...");
+      pending.querySelector(".message-body").className = "typing";
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: cleanQuestion,
+            user_name: getRememberedName(),
+            thread_id: getThreadId()
+          })
+        });
+        const payload = await response.json();
+        pending.remove();
+        if (!response.ok) throw new Error(payload.error || "The request could not be completed.");
+        addMessage("assistant", payload.answer, false, payload.sources || []);
+      } catch (error) {
+        pending.remove();
+        addMessage("assistant", error.message, true);
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Ask";
+        input.focus();
+      }
+    }
+
+    document.querySelector("#new-chat").addEventListener("click", startNewChat);
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      ask(input.value);
+    });
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 150)}px`;
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    document.querySelectorAll(".suggestion").forEach(button => {
+      button.addEventListener("click", () => ask(button.textContent));
+    });
+
+    fetch("/api/health").then(response => response.json()).then(health => {
+      if (health.index_ready && health.api_configured) {
+        statusDot.classList.add("ready");
+        statusLabel.textContent = `Index ready / ${health.chat_model}`;
+      } else if (!health.index_ready) {
+        statusLabel.textContent = "Index not built";
+      } else {
+        statusLabel.textContent = "API settings missing";
+      }
+    }).catch(() => { statusLabel.textContent = "Server unavailable"; });
+  </script>
+</body>
+</html>

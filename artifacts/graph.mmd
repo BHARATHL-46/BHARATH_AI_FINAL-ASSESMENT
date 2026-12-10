@@ -1,0 +1,33 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+        __start__([<p>__start__</p>]):::first
+        intent(intent)
+        direct(direct)
+        rewriter(rewriter)
+        route(route)
+        documents(documents)
+        table(table)
+        grader(grader)
+        retry(retry)
+        generator(generator)
+        __end__([<p>__end__</p>]):::last
+        __start__ --> intent;
+        documents --> grader;
+        grader -.-> generator;
+        grader -. &nbsp;rewriter&nbsp; .-> retry;
+        intent -.-> direct;
+        intent -. &nbsp;route&nbsp; .-> rewriter;
+        retry --> rewriter;
+        rewriter --> route;
+        route -.-> documents;
+        route -.-> table;
+        table --> grader;
+        direct --> __end__;
+        generator --> __end__;
+        classDef default fill:#f2f0ff,line-height:1.2
+        classDef first fill-opacity:0
+        classDef last fill:#bfb6fc

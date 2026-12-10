@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.chroma/
+.faiss-budget-index/
+.budget-vector-index.sqlite3
+data/source/*
+!data/source/.gitkeep
+data/source/~$*.docx

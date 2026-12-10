@@ -1,0 +1,61 @@
+ministry,period,estimate_type,amount_crore,change_vs_2023_24_actual_pct,source_file,source_page,source_table
+Defence,2022-23,Actuals,573098,,Union_Budget_Analysis_2024-25.pdf,5,5
+Defence,2023-24,Budgeted,593538,,Union_Budget_Analysis_2024-25.pdf,5,5
+Defence,2023-24,Actuals,609799,,Union_Budget_Analysis_2024-25.pdf,5,5
+Defence,2024-25,Budgeted,621941,2.0,Union_Budget_Analysis_2024-25.pdf,5,5
+Road Transport and Highways,2022-23,Actuals,217089,,Union_Budget_Analysis_2024-25.pdf,5,5
+Road Transport and Highways,2023-24,Budgeted,270435,,Union_Budget_Analysis_2024-25.pdf,5,5
+Road Transport and Highways,2023-24,Actuals,275715,,Union_Budget_Analysis_2024-25.pdf,5,5
+Road Transport and Highways,2024-25,Budgeted,278000,0.8,Union_Budget_Analysis_2024-25.pdf,5,5
+Railways,2022-23,Actuals,162410,,Union_Budget_Analysis_2024-25.pdf,5,5
+Railways,2023-24,Budgeted,241268,,Union_Budget_Analysis_2024-25.pdf,5,5
+Railways,2023-24,Actuals,245794,,Union_Budget_Analysis_2024-25.pdf,5,5
+Railways,2024-25,Budgeted,255393,3.9,Union_Budget_Analysis_2024-25.pdf,5,5
+"Consumer Affairs, Food and Public Distribution",2022-23,Actuals,283954,,Union_Budget_Analysis_2024-25.pdf,5,5
+"Consumer Affairs, Food and Public Distribution",2023-24,Budgeted,205765,,Union_Budget_Analysis_2024-25.pdf,5,5
+"Consumer Affairs, Food and Public Distribution",2023-24,Actuals,232498,,Union_Budget_Analysis_2024-25.pdf,5,5
+"Consumer Affairs, Food and Public Distribution",2024-25,Budgeted,223323,-3.9,Union_Budget_Analysis_2024-25.pdf,5,5
+Home Affairs,2022-23,Actuals,186839,,Union_Budget_Analysis_2024-25.pdf,5,5
+Home Affairs,2023-24,Budgeted,196035,,Union_Budget_Analysis_2024-25.pdf,5,5
+Home Affairs,2023-24,Actuals,196886,,Union_Budget_Analysis_2024-25.pdf,5,5
+Home Affairs,2024-25,Budgeted,219643,11.6,Union_Budget_Analysis_2024-25.pdf,5,5
+Rural Development,2022-23,Actuals,177840,,Union_Budget_Analysis_2024-25.pdf,5,5
+Rural Development,2023-24,Budgeted,159964,,Union_Budget_Analysis_2024-25.pdf,5,5
+Rural Development,2023-24,Actuals,163643,,Union_Budget_Analysis_2024-25.pdf,5,5
+Rural Development,2024-25,Budgeted,180233,10.1,Union_Budget_Analysis_2024-25.pdf,5,5
+Chemicals and Fertilisers,2022-23,Actuals,253563,,Union_Budget_Analysis_2024-25.pdf,5,5
+Chemicals and Fertilisers,2023-24,Budgeted,178482,,Union_Budget_Analysis_2024-25.pdf,5,5
+Chemicals and Fertilisers,2023-24,Actuals,191165,,Union_Budget_Analysis_2024-25.pdf,5,5
+Chemicals and Fertilisers,2024-25,Budgeted,168500,-11.9,Union_Budget_Analysis_2024-25.pdf,5,5
+Communications,2022-23,Actuals,140976,,Union_Budget_Analysis_2024-25.pdf,5,5
+Communications,2023-24,Budgeted,123393,,Union_Budget_Analysis_2024-25.pdf,5,5
+Communications,2023-24,Actuals,111327,,Union_Budget_Analysis_2024-25.pdf,5,5
+Communications,2024-25,Budgeted,137294,23.3,Union_Budget_Analysis_2024-25.pdf,5,5
+"Agriculture and Farmers' Welfare",2022-23,Actuals,108277,,Union_Budget_Analysis_2024-25.pdf,5,5
+"Agriculture and Farmers' Welfare",2023-24,Budgeted,125036,,Union_Budget_Analysis_2024-25.pdf,5,5
+"Agriculture and Farmers' Welfare",2023-24,Actuals,118147,,Union_Budget_Analysis_2024-25.pdf,5,5
+"Agriculture and Farmers' Welfare",2024-25,Budgeted,132470,12.1,Union_Budget_Analysis_2024-25.pdf,5,5
+Education,2022-23,Actuals,97196,,Union_Budget_Analysis_2024-25.pdf,5,5
+Education,2023-24,Budgeted,112899,,Union_Budget_Analysis_2024-25.pdf,5,5
+Education,2023-24,Actuals,123364,,Union_Budget_Analysis_2024-25.pdf,5,5
+Education,2024-25,Budgeted,120628,-2.2,Union_Budget_Analysis_2024-25.pdf,5,5
+Jal Shakti,2022-23,Actuals,71618,,Union_Budget_Analysis_2024-25.pdf,5,5
+Jal Shakti,2023-24,Budgeted,97278,,Union_Budget_Analysis_2024-25.pdf,5,5
+Jal Shakti,2023-24,Actuals,95365,,Union_Budget_Analysis_2024-25.pdf,5,5
+Jal Shakti,2024-25,Budgeted,98714,3.5,Union_Budget_Analysis_2024-25.pdf,5,5
+Health and Family Welfare,2022-23,Actuals,75731,,Union_Budget_Analysis_2024-25.pdf,5,5
+Health and Family Welfare,2023-24,Budgeted,89155,,Union_Budget_Analysis_2024-25.pdf,5,5
+Health and Family Welfare,2023-24,Actuals,83149,,Union_Budget_Analysis_2024-25.pdf,5,5
+Health and Family Welfare,2024-25,Budgeted,90959,9.4,Union_Budget_Analysis_2024-25.pdf,5,5
+Housing and Urban Affairs,2022-23,Actuals,77310,,Union_Budget_Analysis_2024-25.pdf,5,5
+Housing and Urban Affairs,2023-24,Budgeted,76432,,Union_Budget_Analysis_2024-25.pdf,5,5
+Housing and Urban Affairs,2023-24,Actuals,68565,,Union_Budget_Analysis_2024-25.pdf,5,5
+Housing and Urban Affairs,2024-25,Budgeted,82577,20.4,Union_Budget_Analysis_2024-25.pdf,5,5
+Other Ministries,2022-23,Actuals,1767256,,Union_Budget_Analysis_2024-25.pdf,5,5
+Other Ministries,2023-24,Budgeted,2033419,,Union_Budget_Analysis_2024-25.pdf,5,5
+Other Ministries,2023-24,Actuals,1927124,,Union_Budget_Analysis_2024-25.pdf,5,5
+Other Ministries,2024-25,Budgeted,2210838,14.7,Union_Budget_Analysis_2024-25.pdf,5,5
+Total Expenditure,2022-23,Actuals,4193157,,Union_Budget_Analysis_2024-25.pdf,5,5
+Total Expenditure,2023-24,Budgeted,4503097,,Union_Budget_Analysis_2024-25.pdf,5,5
+Total Expenditure,2023-24,Actuals,4442542,,Union_Budget_Analysis_2024-25.pdf,5,5
+Total Expenditure,2024-25,Budgeted,4820512,8.5,Union_Budget_Analysis_2024-25.pdf,5,5
